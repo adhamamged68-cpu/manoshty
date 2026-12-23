@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسالة ليكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3ec;--paper:#fff7fa;--ink:#6b2440;--wine:#d6457a;--gold:#f4a6c1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.35rem/2.1 Amiri,serif;text-align:center}
+main{max-width:32rem;margin:auto;padding:2.5rem 1.25rem}
+h1,h2{font-family:'Aref Ruqaa',Amiri,serif;color:var(--wine);margin:0 0 1rem;line-height:1.6}
+h1{font-size:2.6rem}h2{font-size:1.8rem}
+section{background:var(--paper);padding:2rem 1.5rem;margin-bottom:1.5rem;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px}
+a{display:inline-block;background:var(--wine);color:var(--paper);text-decoration:none;padding:.5rem 2rem;border-radius:3rem}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none}
+input,button{font:inherit;border-radius:3rem;border:1px solid var(--gold);padding:.4rem 1.5rem;margin:.4rem;max-width:100%}
+input{display:block;box-sizing:border-box;width:100%;margin:.4rem 0;text-align:center;background:var(--bg);color:var(--ink)}button{background:var(--wine);color:var(--paper);cursor:pointer}
+.f{position:fixed;top:-3rem;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.row{font-size:1.8rem;letter-spacing:.3rem;margin:0 0 1rem}
+</style>
+</head>
+<body>
+<main id="gate">
+<section>
+<div class="row">🌹🌸🌷🌸🌹</div>
+<h1>منوشتي</h1>
+<p>اكتبي كلمة السر عشان تفتحي رسالتك</p>
+<input type="password" id="d" placeholder="كلمة السر" aria-label="كلمة السر" autocomplete="off">
+<button id="go">افتحي</button>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<main id="letter" hidden>
+<div class="row">🌷🌹🌸🌹🌷</div>
+<section>
+<h1>منوشتي، سامحيني</h1>
+<p>انا اسف مقدرش على زعلك مني ولا اقدر اعيش من غيرك انا زعلت وقتها ونفسي نتكلم في اللي حصل براحتنا بس انا فعلا مقدرش اعيش من غيرك واحنا ملناش غير بعض وحقك عليا يروح قلبي انا اسف تاني لو كنت ضايقتك احنا ملناش غير بعض</p>
+</section>
+<section>
+<h2>كل سنة وإنتي منوشتي</h2>
+<p>مش عايز أبدأ 2027 وإنتي زعلانة. نفسي تبقى سنة نضحك فيها أكتر، ونفهم بعض أكتر، ونفضل فيها سوا.</p>
+</section>
+<section>
+<button id="play">دوسي هنا يا منوشتي 🎵</button>
+<audio id="song" src="song.mp3" preload="auto"></audio>
+</section>
+<div class="row">🌸🌹🌷🌹🌸</div>
+</main>
+<script>
+const PASS=['4102007','04102007'];
+const $=id=>document.getElementById(id);
+$('play').onclick=()=>{const a=$('song');a.paused?a.play():a.pause()};
+$('go').onclick=()=>{
+ const v=$('d').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,'');
+ if(!PASS.includes(v)){$('msg').textContent='كلمة السر مش مظبوطة، جربي تاني 🌸';return}
+ $('go').disabled=true;
+ for(let i=0;i<120;i++){const s=document.createElement('span');s.className='f';s.textContent=['🌹','🌸','🌷','🌺','💐'][i%5];
+  s.style.cssText=`left:${Math.random()*95}%;font-size:${1.5+Math.random()*2}rem;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1.2}s`;
+  document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}
+ setTimeout(()=>{$('gate').hidden=true;$('letter').hidden=false;scrollTo(0,0)},3200);
+};
+</script>
+</body>
+</html>
